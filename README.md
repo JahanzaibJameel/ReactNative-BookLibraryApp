@@ -1,97 +1,270 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# 📚 Book Library App
 
-# Getting Started
+<div align="center">
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+[![React Native](https://img.shields.io/badge/React%20Native-0.81.1-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://reactnative.dev/)
+[![React](https://img.shields.io/badge/React-19.1.0-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://reactjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Platform](https://img.shields.io/badge/Platform-iOS%20%7C%20Android-000000?style=for-the-badge&logo=apple&logoColor=white)](https://reactnative.dev/)
+[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
-## Step 1: Start Metro
+*A modern, sleek, cross-platform mobile application for organizing, discovering, and managing your personal book collection.*
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+[Key Features](#-key-features) •
+[Tech Stack](#%EF%B8%8F-tech-stack) •
+[Getting Started](#-getting-started) •
+[Project Structure](#-project-structure) •
+[Scripts](#-available-scripts) •
+[Building for Production](#-building-for-production)
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+</div>
 
-```sh
-# Using npm
+---
+
+## 📖 Overview
+
+**Book Library App** is a fast, responsive React Native mobile application engineered for seamless cataloging and browsing of book collections across **iOS** and **Android**. Built with modern 2026 mobile standards, it features clean component design, rich metadata rendering, and smooth touch interactions.
+
+---
+
+## ✨ Key Features
+
+- **📚 Curated Book Catalog**: Browse personal collection with interactive card lists displaying titles, authors, star ratings, and genre tags.
+- **🔍 Comprehensive Book Details**: Explore high-resolution cover artwork, publishing metadata, page count, and full book descriptions.
+- **⚡ Fast Navigation**: Smooth transitions between collection view and detailed book inspection screens.
+- **📱 Dynamic Floating Action Button (FAB)**: Quick action trigger for adding new books into your digital library.
+- **🎨 Modern UI & Safe Area Support**: Optimized layouts adapted for iOS notch screens and Android status bars.
+- **📱 Fully Cross-Platform**: Native Kotlin for Android and Swift for iOS codebase setup with React Native 0.81 support.
+
+---
+
+## 🛠️ Tech Stack
+
+| Domain | Tech / Library | Description |
+| :--- | :--- | :--- |
+| **Framework** | [React Native 0.81](https://reactnative.dev/) | Cross-platform mobile development framework |
+| **Core UI** | [React 19](https://reactjs.org/) | UI components and reactive state management |
+| **Language** | [TypeScript 5.8](https://www.typescriptlang.org/) | Type safety and enhanced developer tooling |
+| **Navigation** | [React Navigation 7](https://reactnavigation.org/) | Native-stack and screen navigation primitives |
+| **Icons & Assets** | [React Native Vector Icons](https://github.com/oblador/react-native-vector-icons) | High-quality customizable icons |
+| **Native Optimization**| `react-native-screens` & `safe-area-context` | Hardware-accelerated screen handling & safe inset management |
+| **Testing** | [Jest](https://jestjs.io/) & `react-test-renderer` | Automated unit and component integration tests |
+| **Code Quality** | [ESLint](https://eslint.org/) & [Prettier](https://prettier.io/) | Code linting, formatting, and standard rules |
+
+---
+
+## 📂 Project Structure
+
+```text
+ReactNative-BookLibraryApp/
+├── __tests__/                  # Unit and integration tests
+│   └── App.test.tsx            # Root component rendering tests
+├── android/                    # Android native project files (Kotlin/Gradle)
+│   ├── app/                    # Application source, AndroidManifest, resources
+│   └── build.gradle            # Project-level Gradle build configuration
+├── ios/                        # iOS native project files (Swift/CocoaPods)
+│   ├── BookLibraryApp/         # AppDelegate.swift, Info.plist, LaunchScreen
+│   └── Podfile                 # CocoaPods dependencies
+├── src/                        # Modular source code
+│   └── screens/                # Screen components
+│       ├── HomeScreen.js       # Main collection list view screen
+│       └── BookDetailsScreen.js # Detailed book view screen
+├── App.tsx                     # Primary app entry point, state, & UI workflow
+├── app.json                    # React Native app configuration
+├── index.js                    # Entry registration point
+├── package.json                # Project dependencies and script definitions
+├── tsconfig.json               # TypeScript configuration settings
+└── README.md                   # Project documentation
+```
+
+---
+
+## 🚀 Getting Started
+
+Follow these instructions to set up and run **BookLibraryApp** locally on your machine.
+
+### 📋 Prerequisites
+
+Ensure your local development machine satisfies the following environment prerequisites:
+
+- **Node.js**: `^20.0.0` or higher
+- **Package Manager**: `npm` (v10+) or `yarn` / `pnpm`
+- **JDK**: Java Development Kit 17
+- **Android Development**: Android Studio, Android SDK (API 34+), and configured Android Emulator or physical device
+- **iOS Development** *(macOS only)*: Xcode 15+, Command Line Tools, and CocoaPods (`gem install cocoapods`)
+
+---
+
+### 💻 Step-by-Step Installation
+
+1. **Clone the Repository**
+   ```bash
+   git clone https://github.com/your-username/ReactNative-BookLibraryApp.git
+   cd ReactNative-BookLibraryApp
+   ```
+
+2. **Install Dependencies**
+   ```bash
+   npm install --legacy-peer-deps
+   # or
+   yarn install
+   ```
+
+3. **Install Native iOS Dependencies** *(macOS only)*
+   ```bash
+   cd ios
+   bundle install
+   bundle exec pod install
+   cd ..
+   ```
+
+---
+
+### 🏃 Running the Application
+
+#### 1. Start Metro Bundler
+In the root directory, start the JavaScript Metro bundler:
+```bash
 npm start
-
-# OR using Yarn
+# or
 yarn start
 ```
 
-## Step 2: Build and run your app
+#### 2. Launch on Target Platform
+Open a secondary terminal window and launch your target platform:
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+- **Android Emulator / Device**:
+  ```bash
+  npm run android
+  # or
+  yarn android
+  ```
 
-### Android
+- **iOS Simulator** *(macOS only)*:
+  ```bash
+  npm run ios
+  # or
+  yarn ios
+  ```
 
-```sh
-# Using npm
+---
+
+## 📜 Available Scripts
+
+In the project root, you can run the following scripts:
+
+| Command | Action |
+| :--- | :--- |
+| `npm start` | Launches Metro JavaScript Bundler server |
+| `npm run android` | Builds the native Android app and runs it on connected device/emulator |
+| `npm run ios` | Builds the native iOS app and runs it on iOS Simulator |
+| `npm run test` | Executes Jest unit test suite |
+| `npm run lint` | Runs ESLint to check code formatting and style guidelines |
+
+---
+
+## 📱 Screen Breakdown
+
+### 1. Home Collection Screen (`HomeScreen`)
+- Displays title header and live count of available books.
+- `FlatList` virtualized rendering of all book cards.
+- Floating Add (`+`) button for quick catalog additions.
+
+### 2. Book Detail Screen (`BookDetailsScreen`)
+- Full-width hero section featuring book cover art, title, and author.
+- Interactive stats section displaying rating, genre tag, publication year, and page count.
+- Scrollable overview section with complete synopsis.
+- Interactive **"Start Reading"** primary action button.
+
+---
+
+## 📦 Building for Production
+
+### 🤖 Android Release Build
+
+To generate an APK or Android App Bundle (AAB) for Google Play release:
+
+1. Navigate to the `android` folder:
+   ```bash
+   cd android
+   ```
+2. Generate an APK:
+   ```bash
+   ./gradlew assembleRelease
+   ```
+   *(The generated APK will be located at `android/app/build/outputs/apk/release/app-release.apk`)*
+
+3. Generate an Android App Bundle (AAB):
+   ```bash
+   ./gradlew bundleRelease
+   ```
+   *(The generated AAB will be located at `android/app/build/outputs/bundle/release/app-release.aab`)*
+
+### 🍎 iOS Release Build
+
+1. Open `ios/BookLibraryApp.xcworkspace` in **Xcode**.
+2. Select your signing team under **Target Settings > Signing & Capabilities**.
+3. Select **Product > Scheme > Edit Scheme** and change Build Configuration to **Release**.
+4. Choose **Product > Archive** to build the bundle for App Store deployment or TestFlight distribution.
+
+---
+
+## 🔧 Troubleshooting
+
+<details>
+<summary><b>Metro Bundler Issues / Cache Clear</b></summary>
+
+If Metro fails to start or shows bundle cache conflicts, reset the Metro cache:
+```bash
+npm start -- --reset-cache
+```
+</details>
+
+<details>
+<summary><b>Android Build Failures</b></summary>
+
+Clean the Android Gradle build cache:
+```bash
+cd android
+./gradlew clean
+cd ..
 npm run android
-
-# OR using Yarn
-yarn android
 ```
+</details>
 
-### iOS
+<details>
+<summary><b>iOS CocoaPods Issues</b></summary>
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
+Reinstall pods and reset cache:
+```bash
+cd ios
+rm -rf Pods Podfile.lock
+pod cache clean --all
+pod install
+cd ..
 ```
+</details>
 
-Then, and every time you update your native dependencies, run:
+---
 
-```sh
-bundle exec pod install
-```
+## 🤝 Contributing
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+Contributions are always welcome! If you have suggestions or bug fixes:
 
-```sh
-# Using npm
-npm run ios
+1. Fork the Repository
+2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the Branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
-# OR using Yarn
-yarn ios
-```
+---
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+## 📄 License
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+This project is open-source and available under the [MIT License](LICENSE).
 
-## Step 3: Modify your app
+<div align="center">
 
-Now that you have successfully run the app, let's make changes!
+Made with ❤️ using React Native
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+</div>

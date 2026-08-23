@@ -99,7 +99,7 @@ Ensure your local development machine satisfies the following environment prereq
 
 1. **Clone the Repository**
    ```bash
-   git clone https://github.com/your-username/ReactNative-BookLibraryApp.git
+   git clone https://github.com/JahanzaibJameel/ReactNative-BookLibraryApp.git
    cd ReactNative-BookLibraryApp
    ```
 
